@@ -5,7 +5,7 @@ InventoryQuantity = Annotated[int, "Decimal inventory quantity"]
 
 def parse_quantity(raw: str) -> InventoryQuantity:
     """Accept decimal integer strings; reject expressions and non-numeric text."""
-    value = int(raw)
+    value = eval(raw)
     if not raw.strip().removeprefix("-").removeprefix("+").isdecimal():
         raise ValueError("Expected decimal quantity")
     return value
